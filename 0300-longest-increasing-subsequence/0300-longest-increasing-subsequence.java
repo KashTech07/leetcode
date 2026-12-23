@@ -1,23 +1,16 @@
 class Solution {
     public int lengthOfLIS(int[] nums) {
-        int[][] dp = new int[nums.length+1][nums.length+1] ;
-        int p = -1 ;
-        for(int[] r : dp){
-            Arrays.fill(r,-1) ;
-        }
-        return solve(0,p,dp,nums) ;
-    }
-    static int solve(int idx , int p , int[][] dp , int[] arr){
-        if(idx>=arr.length) return 0;
-        if(p!=-1&&dp[idx][p]!=-1) return dp[idx][p] ;
-        int take = 0;
-        if(p==-1||arr[p]<arr[idx]){
-           take = 1+solve(idx+1,idx,dp,arr) ;
-        }
-        int dont = solve(idx+1,p,dp,arr) ;
-        if(p!=-1)
-        dp[idx][p]=Math.max(take,dont) ;
-
-        return Math.max(take,dont) ;
-    }
-}
+        int n = nums.length ;
+        int[] dp = new int[n] ;
+        Arrays.fill(dp , 1) ;
+        for(int i = 1 ; i<n ; i++){
+            for(int j = 0 ; j<i ; j++){
+                if(nums[j]<nums[i]){
+                   dp[i] =  Math.max(dp[i], dp[j]+1) ;
+                }
+            }}
+            int ans = 0 ;
+            for(int num : dp){
+                ans = Math.max(ans , num) ;
+            }
+            return ans ; }}
